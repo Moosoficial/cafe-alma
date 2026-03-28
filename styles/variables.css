@@ -1,0 +1,41 @@
+:root {
+  /* Paleta de la cafetería */
+  --color-espresso:      #2C1503;
+  --color-dark-roast:    #4A2408;
+  --color-medium-roast:  #7B4A1E;
+  --color-latte:         #C49A6C;
+  --color-cream:         #F5E6C8;
+  --color-foam:          #FAF0DC;
+
+  /* Colores semánticos */
+  --color-bg:            #1A0D00;
+  --color-surface:       #2C1503;
+  --color-text-primary:  #F5E6C8;
+  --color-text-muted:    #C49A6C;
+  --color-accent:        #D4892A;
+  --color-accent-dark:   #8B5E2A;
+  --color-open-green:    #4CAF50;
+  --color-closed-red:    #E53935;
+
+  /* Fondos de sección — contraste */
+  --section-brown:       #1A0D00;
+  --section-slate:       #1C1F2E;
+  --section-charcoal:    #2A2520;
+  --section-light:       #F2EBD9;
+  --section-footer:      #0F0804;
+
+  /* Tipografía */
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body:    'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+
+  /* Espaciado */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+
+  /* Timing */
+  --ease-door:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-content: cubic-bezier(0.16, 1, 0.3, 1);
+}

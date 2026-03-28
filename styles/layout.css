@@ -1,0 +1,472 @@
+/* ==========================================
+   RESET MÍNIMO
+   ========================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================
+   SITIO PRINCIPAL (revelado tras la puerta)
+   ========================================== */
+
+#main-site {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-content), transform 0.8s var(--ease-content);
+  pointer-events: none;
+}
+
+#main-site.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ==========================================
+   NAVEGACIÓN
+   ========================================== */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1.2rem var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(26,13,0,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--color-cream);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-logo span {
+  color: var(--color-accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--color-cream);
+}
+
+@media (max-width: 650px) {
+  .nav-links { display: none; }
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(212,137,42,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 40%, rgba(123,74,30,0.18) 0%, transparent 50%),
+    var(--color-bg);
+}
+
+/* Volutas de vapor decorativas */
+#hero::before,
+#hero::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+#hero::before {
+  background: var(--color-accent);
+  top: 20%;
+  left: 15%;
+  animation: float1 8s ease-in-out infinite;
+}
+
+#hero::after {
+  background: var(--color-latte);
+  bottom: 20%;
+  right: 15%;
+  animation: float2 10s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.1); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(20px) scale(0.95); }
+}
+
+.hero-tagline {
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+  opacity: 0.9;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: normal;
+  line-height: 1.1;
+  color: var(--color-cream);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.02em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--color-latte);
+}
+
+.hero-description {
+  max-width: 520px;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  margin-bottom: var(--space-lg);
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ==========================================
+   BOTONES REUTILIZABLES
+   ========================================== */
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 36px;
+  background: var(--color-accent);
+  color: var(--color-espresso);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--color-latte);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,137,42,0.3);
+}
+
+.btn-ghost {
+  display: inline-block;
+  padding: 13px 35px;
+  background: transparent;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1px solid rgba(245,230,200,0.3);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-cream);
+  background: rgba(245,230,200,0.05);
+}
+
+/* ==========================================
+   SECCIÓN GENÉRICA
+   ========================================== */
+
+section {
+  padding: var(--space-xl) var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: normal;
+  color: var(--color-cream);
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  max-width: 520px;
+  margin-bottom: var(--space-lg);
+}
+
+/* ==========================================
+   MENÚ / PRODUCTOS  — fondo azul pizarra oscuro
+   ========================================== */
+
+#menu {
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(212,137,42,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 90%, rgba(28,31,46,0.8) 0%, transparent 50%),
+    var(--section-slate);
+  max-width: 100%;
+  padding: var(--space-xl) var(--space-md);
+}
+
+#menu .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+/* ==========================================
+   NOSOTROS / HISTORIA  — sección clara (crema)
+   ========================================== */
+
+#about-wrapper {
+  background: var(--section-light);
+}
+
+#about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (max-width: 750px) {
+  #about { grid-template-columns: 1fr; }
+}
+
+/* En sección clara, invertimos los colores de texto */
+#about .section-label    { color: var(--color-accent-dark); }
+#about .section-title    { color: var(--color-espresso); }
+#about .feature-title    { color: var(--color-espresso); }
+#about .feature-text     { color: #5a3810; }
+
+.about-visual {
+  aspect-ratio: 4/5;
+  border-radius: 4px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 40% 30%, rgba(212,137,42,0.25) 0%, transparent 55%),
+    linear-gradient(160deg, #4a2408, #7b4a1e, #3d1f08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(44,21,3,0.25);
+}
+
+.about-visual::before {
+  content: '☕';
+  font-size: 6rem;
+  opacity: 0.18;
+}
+
+.about-content p {
+  color: #5a3810;
+  margin-bottom: var(--space-sm);
+  font-size: 1.05rem;
+}
+
+/* Feature cards en fondo claro */
+#about .feature-card {
+  background: rgba(44,21,3,0.06);
+  border-color: rgba(139,94,42,0.2);
+}
+
+#about .feature-card:hover {
+  background: rgba(44,21,3,0.1);
+  border-color: rgba(139,94,42,0.35);
+}
+
+/* ==========================================
+   GALERÍA  — fondo carbón cálido
+   ========================================== */
+
+#gallery-section {
+  background: var(--section-charcoal);
+  max-width: 100%;
+  padding: var(--space-xl) var(--space-md);
+}
+
+#gallery-section .section-label,
+#gallery-section .section-title {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+#gallery-section .gallery-grid {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================
+   HORARIOS  — fondo pizarra oscuro
+   ========================================== */
+
+#hours {
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(212,137,42,0.06) 0%, transparent 50%),
+    var(--section-slate);
+  max-width: 100%;
+  padding: var(--space-xl) var(--space-md);
+  border-top: 1px solid rgba(212,137,42,0.1);
+  border-bottom: 1px solid rgba(212,137,42,0.1);
+}
+
+#hours .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (max-width: 750px) {
+  #hours .inner { grid-template-columns: 1fr; }
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-md);
+}
+
+.hours-table tr {
+  border-bottom: 1px solid rgba(212,137,42,0.08);
+}
+
+.hours-table td {
+  padding: 10px 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.hours-table td:last-child {
+  text-align: right;
+  color: var(--color-cream);
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
+
+footer {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  background: var(--section-footer);
+  border-top: 1px solid rgba(245,230,200,0.05);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+footer span {
+  color: var(--color-accent);
+}
+
+/* ==========================================
+   ANIMACIONES DE REVELADO (SCROLL)
+   ========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-content), transform 0.7s var(--ease-content);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }

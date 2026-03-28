@@ -1,0 +1,261 @@
+/* ==========================================
+   TARJETAS DEL MENÚ
+   ========================================== */
+
+.menu-card {
+  background: #242838;
+  border: 1px solid rgba(212,137,42,0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-content), box-shadow 0.3s var(--ease-content), border-color 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,137,42,0.35);
+  border-color: rgba(212,137,42,0.4);
+}
+
+.menu-card-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradientes únicos por categoría */
+.menu-card-image.espresso {
+  background: radial-gradient(ellipse at 40% 30%, #6b3d15, #2c1503);
+}
+.menu-card-image.latte {
+  background: radial-gradient(ellipse at 60% 40%, #c49a6c, #7b4a1e);
+}
+.menu-card-image.cold {
+  background: radial-gradient(ellipse at 50% 60%, #1a4a6b, #0d2035);
+}
+.menu-card-image.food {
+  background: radial-gradient(ellipse at 45% 35%, #5a3810, #2c1503);
+}
+
+/* Efecto de luz sobre la imagen */
+.menu-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+
+.menu-card-body {
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.menu-card-category {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.4rem;
+}
+
+.menu-card-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: var(--color-cream);
+  margin-bottom: 0.5rem;
+}
+
+.menu-card-description {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.menu-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-card-price {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-latte);
+}
+
+.menu-card-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(212,137,42,0.15);
+  color: var(--color-accent);
+  border: 1px solid rgba(212,137,42,0.25);
+}
+
+/* ==========================================
+   SEPARADOR DECORATIVO
+   ========================================== */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+  color: var(--color-text-muted);
+  opacity: 0.4;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+/* ==========================================
+   TARJETA DE ESPECIALIDAD / DESTACADO
+   ========================================== */
+
+.feature-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-md);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(212,137,42,0.1);
+  border-radius: 6px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.feature-card:hover {
+  background: rgba(212,137,42,0.05);
+  border-color: rgba(212,137,42,0.2);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-cream);
+  margin-bottom: 0.3rem;
+}
+
+.feature-text {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   STATUS BADGE (estado actual)
+   ========================================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.status-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.status-badge.is-open {
+  color: var(--color-open-green);
+  background: rgba(76,175,80,0.1);
+  border: 1px solid rgba(76,175,80,0.25);
+}
+
+.status-badge.is-closed {
+  color: var(--color-closed-red);
+  background: rgba(229,57,53,0.1);
+  border: 1px solid rgba(229,57,53,0.25);
+}
+
+.status-badge.is-open::before {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* ==========================================
+   GALERÍA
+   ========================================== */
+
+.gallery-grid {
+  columns: 3;
+  column-gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 750px) { .gallery-grid { columns: 2; } }
+@media (max-width: 450px) { .gallery-grid { columns: 1; } }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: var(--space-sm);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s var(--ease-content), box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.gallery-item-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border-radius: 4px;
+}
+
+.gallery-item-inner.tall  { aspect-ratio: 3/4; }
+.gallery-item-inner.wide  { aspect-ratio: 4/3; }
+.gallery-item-inner.square { aspect-ratio: 1; }
+
+/* Gradientes variados para la galería */
+.g1 { background: radial-gradient(ellipse at 30% 40%, #7b4a1e, #2c1503); }
+.g2 { background: radial-gradient(ellipse at 70% 30%, #4a2408, #1a0d00); }
+.g3 { background: radial-gradient(ellipse at 50% 60%, #5a3810, #2c1503); }
+.g4 { background: radial-gradient(ellipse at 40% 50%, #3d1f08, #1a0d00); }
+.g5 { background: radial-gradient(ellipse at 60% 40%, #6b3d15, #4a2408); }
+.g6 { background: radial-gradient(ellipse at 45% 55%, #7b4a1e, #3d1f08); }

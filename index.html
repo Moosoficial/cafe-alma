@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Alma — Donde cada taza cuenta una historia</title>
+  <meta name="description" content="Café Alma — Especialidades de origen único, ambiente cálido y sabores que perduran. Lunes a Sábado 7am–9pm, Domingos 8am–3pm." />
+
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/door.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CAPA 1: ENTRADA — LA PUERTA
+       ============================================================ -->
+  <div id="entrance-overlay" role="dialog" aria-modal="true" aria-label="Entrada a Café Alma">
+
+    <div class="door-scene">
+
+      <!-- Marco de la puerta -->
+      <div class="door-frame">
+
+        <span class="cafe-name-above-door">Café &nbsp; Alma</span>
+
+        <!-- Panel que gira (la puerta en sí) -->
+        <div class="door-panel">
+
+          <!-- Cara frontal -->
+          <div class="door-front" aria-hidden="true">
+
+            <!-- Ventana / visor -->
+            <div class="door-window"></div>
+
+            <!-- Cartel ABIERTO / CERRADO (contenido inyectado por JS) -->
+            <div class="door-sign" role="status" aria-live="polite"></div>
+
+            <!-- Manija -->
+            <div class="door-knob" aria-hidden="true"></div>
+
+          </div>
+
+          <!-- Cara trasera (visible al girar) -->
+          <div class="door-back" aria-hidden="true"></div>
+
+        </div>
+      </div><!-- /.door-frame -->
+
+      <!-- Botón de entrada -->
+      <div class="door-cta">
+        <button id="enter-btn" aria-label="Entrar a Café Alma">Entrar</button>
+        <span class="door-cta-hint">Haz clic para abrir la puerta</span>
+      </div>
+
+    </div><!-- /.door-scene -->
+
+  </div><!-- /#entrance-overlay -->
+
+
+  <!-- ============================================================
+       CAPA 2: SITIO PRINCIPAL
+       ============================================================ -->
+  <div id="main-site">
+
+    <!-- NAVEGACIÓN -->
+    <nav aria-label="Navegación principal">
+      <a href="#hero" class="nav-logo">Café <span>Alma</span></a>
+      <ul class="nav-links">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#hours">Horarios</a></li>
+      </ul>
+    </nav>
+
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-title">
+
+      <p class="hero-tagline reveal">Especialidades de origen único</p>
+
+      <h1 id="hero-title" class="hero-title reveal reveal-delay-1" tabindex="-1">
+        Donde cada<br/><em>taza cuenta</em><br/>una historia
+      </h1>
+
+      <p class="hero-description reveal reveal-delay-2">
+        Granos seleccionados, métodos de preparación artesanales y un espacio
+        diseñado para que el tiempo pase despacio.
+      </p>
+
+      <div class="hero-cta reveal reveal-delay-3">
+        <a href="#menu" class="btn-primary">Ver el Menú</a>
+        <a href="#about" class="btn-ghost">Nuestra Historia</a>
+      </div>
+
+    </section>
+
+
+    <!-- MENÚ / PRODUCTOS -->
+    <div id="menu" aria-labelledby="menu-title">
+      <div class="inner">
+
+        <span class="section-label reveal">Lo que preparamos</span>
+        <h2 id="menu-title" class="section-title reveal reveal-delay-1">Nuestro Menú</h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Desde el espresso clásico hasta preparaciones en frío. Todo hecho
+          con amor y los mejores granos del mundo.
+        </p>
+
+        <div class="menu-grid">
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-image espresso">☕</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Calientes</p>
+              <h3 class="menu-card-name">Espresso de Origen</h3>
+              <p class="menu-card-description">
+                Shot doble de Etiopía Yirgacheffe, notas cítricas y
+                florales con un final largo y suave.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$3.50</span>
+                <span class="menu-card-badge">Signature</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-image latte">🥛</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Calientes</p>
+              <h3 class="menu-card-name">Latte de Vainilla Artesanal</h3>
+              <p class="menu-card-description">
+                Espresso doble con leche vaporizada y jarabe casero
+                de vainilla de Madagascar.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$5.00</span>
+                <span class="menu-card-badge">Favorito</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-3">
+            <div class="menu-card-image cold">🧊</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Fríos</p>
+              <h3 class="menu-card-name">Cold Brew 18 Horas</h3>
+              <p class="menu-card-description">
+                Infusión lenta en frío de 18 horas con granos de
+                Colombia Huila. Suave, sin acidez.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$5.50</span>
+                <span class="menu-card-badge">Nuevo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-4">
+            <div class="menu-card-image food">🥐</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Repostería</p>
+              <h3 class="menu-card-name">Croissant de Mantequilla</h3>
+              <p class="menu-card-description">
+                Horneado cada mañana desde las 5am. Capas crujientes
+                con mantequilla francesa AOP.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$3.00</span>
+                <span class="menu-card-badge">Diario</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-image espresso">🫖</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Métodos Alternativos</p>
+              <h3 class="menu-card-name">Pour Over V60</h3>
+              <p class="menu-card-description">
+                Preparación manual gota a gota que resalta los
+                sabores únicos de cada grano de temporada.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$6.00</span>
+                <span class="menu-card-badge">Artesanal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-image latte">🍫</div>
+            <div class="menu-card-body">
+              <p class="menu-card-category">Especiales</p>
+              <h3 class="menu-card-name">Mocha de Temporada</h3>
+              <p class="menu-card-description">
+                Espresso con cacao 70% del Ecuador, leche vaporizada
+                y una capa de espuma de chocolate.
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$5.80</span>
+                <span class="menu-card-badge">Temporada</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.menu-grid -->
+      </div><!-- /.inner -->
+    </div><!-- /#menu -->
+
+
+    <!-- NOSOTROS -->
+    <div id="about-wrapper">
+    <section id="about" aria-labelledby="about-title">
+
+      <div class="about-visual reveal"></div>
+
+      <div class="about-content">
+        <span class="section-label reveal">Nuestra historia</span>
+        <h2 id="about-title" class="section-title reveal reveal-delay-1">
+          Un lugar nacido<br/>del amor al café
+        </h2>
+
+        <p class="reveal reveal-delay-2">
+          Café Alma nació en 2018 con una sola idea: que cada persona que
+          cruzara nuestra puerta se sintiera en casa. Empezamos con una
+          cafetera, dos mesas y muchas ganas de compartir el mejor café
+          de origen que pudiéramos encontrar.
+        </p>
+
+        <p class="reveal reveal-delay-3">
+          Hoy trabajamos directamente con productores de Etiopía, Colombia,
+          Guatemala y Perú. Tostamos en pequeños lotes para garantizar
+          frescura y visitamos las fincas cada año para mantener relaciones
+          justas y sostenibles.
+        </p>
+
+        <div style="margin-top: 2rem; display: grid; gap: 1rem;" class="reveal reveal-delay-4">
+
+          <div class="feature-card">
+            <span class="feature-icon">🌱</span>
+            <div>
+              <p class="feature-title">Origen Directo</p>
+              <p class="feature-text">Granos comprados directamente a las familias productoras, garantizando un precio justo.</p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon">🔥</span>
+            <div>
+              <p class="feature-title">Tostión Artesanal</p>
+              <p class="feature-text">Lotes pequeños tostados en nuestra tienda cada semana para máxima frescura.</p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon">👐</span>
+            <div>
+              <p class="feature-title">Baristas Certificados</p>
+              <p class="feature-text">Nuestro equipo entrena constantemente para dominar cada método de preparación.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+    </div><!-- /#about-wrapper -->
+
+
+    <!-- GALERÍA -->
+    <section id="gallery-section" aria-labelledby="gallery-title">
+      <span class="section-label reveal">Momentos</span>
+      <h2 id="gallery-title" class="section-title reveal reveal-delay-1">El ambiente</h2>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1">
+          <div class="gallery-item-inner tall g1">☕</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <div class="gallery-item-inner wide g2">🫘</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3">
+          <div class="gallery-item-inner square g3">🥐</div>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-item-inner wide g4">🌿</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <div class="gallery-item-inner tall g5">✨</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <div class="gallery-item-inner square g6">🧊</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- HORARIOS -->
+    <div id="hours" aria-labelledby="hours-title">
+      <div class="inner">
+
+        <div>
+          <span class="section-label reveal">Visítanos</span>
+          <h2 id="hours-title" class="section-title reveal reveal-delay-1">Horarios</h2>
+
+          <!-- Estado actual (inyectado por JS) -->
+          <div class="status-badge reveal reveal-delay-2" aria-live="polite"></div>
+
+          <table class="hours-table reveal reveal-delay-3" aria-label="Horarios de apertura">
+            <tbody>
+              <tr>
+                <td>Lunes – Sábado</td>
+                <td>7:00 am – 9:00 pm</td>
+              </tr>
+              <tr>
+                <td>Domingo</td>
+                <td>8:00 am – 3:00 pm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <span class="section-label reveal">Encuéntranos</span>
+          <h2 class="section-title reveal reveal-delay-1" style="font-size: clamp(1.5rem,3vw,2rem);">Dirección</h2>
+
+          <div style="margin-top: 1.5rem;" class="reveal reveal-delay-2">
+            <div class="feature-card">
+              <span class="feature-icon">📍</span>
+              <div>
+                <p class="feature-title">Calle Principal 123</p>
+                <p class="feature-text">Ciudad, País · A 2 minutos del Parque Central</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem;" class="reveal reveal-delay-3">
+            <div class="feature-card">
+              <span class="feature-icon">📱</span>
+              <div>
+                <p class="feature-title">+1 (555) 000-0000</p>
+                <p class="feature-text">Reservas y pedidos por WhatsApp</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem;" class="reveal reveal-delay-4">
+            <div class="feature-card">
+              <span class="feature-icon">📸</span>
+              <div>
+                <p class="feature-title">@cafe.alma</p>
+                <p class="feature-text">Instagram · Síguenos para novedades y especiales</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /#hours -->
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <p>© 2025 <span>Café Alma</span> · Hecho con amor y mucho café ☕</p>
+    </footer>
+
+  </div><!-- /#main-site -->
+
+
+  <!-- Script principal (módulo ES6) -->
+  <script type="module" src="scripts/door.js"></script>
+
+</body>
+</html>

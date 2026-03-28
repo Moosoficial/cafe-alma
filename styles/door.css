@@ -1,0 +1,396 @@
+/* ==========================================
+   ENTRADA: ESCENA DE LA PUERTA
+   ========================================== */
+
+#entrance-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(74, 36, 8, 0.6) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 20%, rgba(20, 10, 2, 0.8) 0%, transparent 50%),
+    #0d0600;
+  transition: opacity 0.7s ease;
+}
+
+#entrance-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease 1.1s;
+}
+
+/* Luz ambiente en el suelo */
+#entrance-overlay::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 200px;
+  background: radial-gradient(ellipse at center bottom, rgba(212,137,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ==========================================
+   ESCENA 3D — CONTENEDOR DE PERSPECTIVA
+   ========================================== */
+
+.door-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ==========================================
+   MARCO DE LA PUERTA
+   ========================================== */
+
+.door-frame {
+  position: relative;
+  width: min(360px, 82vw);
+  height: min(600px, 82vh);
+  background:
+    linear-gradient(180deg, #1a0a02 0%, #2a1305 40%, #1a0a02 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.8),
+    0 0 60px rgba(0,0,0,0.9),
+    0 0 120px rgba(0,0,0,0.6),
+    -20px 0 40px rgba(0,0,0,0.5),
+     20px 0 40px rgba(0,0,0,0.5);
+  /* Moldura del marco */
+  border: 14px solid #1a0a02;
+  border-bottom: 0;
+}
+
+/* Línea de luz en el umbral */
+.door-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: -14px;
+  right: -14px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(212,137,42,0.4), transparent);
+}
+
+/* ==========================================
+   PANEL DE LA PUERTA (el que rota)
+   ========================================== */
+
+.door-panel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1.5s var(--ease-door);
+  will-change: transform;
+}
+
+.door-panel.is-open {
+  transform: rotateY(-84deg);
+}
+
+/* ==========================================
+   CARA FRONTAL DE LA PUERTA
+   ========================================== */
+
+.door-front {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 3px;
+
+  /* Textura de madera con gradientes CSS */
+  background:
+    repeating-linear-gradient(
+      177deg,
+      transparent,
+      transparent 4px,
+      rgba(0,0,0,0.03) 4px,
+      rgba(0,0,0,0.03) 5px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #7B4A1E 0px,
+      #6B3D15 50px,
+      #7F4D20 100px,
+      #6A3C14 150px,
+      #7B4A1E 200px
+    );
+
+  box-shadow:
+    inset 4px 0 20px rgba(0,0,0,0.3),
+    inset -4px 0 10px rgba(0,0,0,0.2),
+    inset 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Panel superior de la puerta (donde va el cartel) */
+.door-front::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 43%;
+  border: 3px solid rgba(0,0,0,0.3);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 18px rgba(0,0,0,0.25),
+    inset 0 0 4px rgba(212,137,42,0.06);
+}
+
+/* Panel inferior de la puerta (donde va la ventana y el pomo) */
+.door-front::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 3px solid rgba(0,0,0,0.25);
+  border-radius: 2px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.2);
+}
+
+/* ==========================================
+   CARA TRASERA DE LA PUERTA
+   ========================================== */
+
+.door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(135deg, #3d1f08 0%, #5a2e0f 50%, #3d1f08 100%);
+  border-radius: 3px;
+}
+
+/* ==========================================
+   CARTEL ABIERTO / CERRADO
+   ========================================== */
+
+.door-sign {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 26px 10px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.8vw, 16px);
+  font-weight: normal;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  /* Placa de madera oscura — bien separada visualmente del resto de la puerta */
+  background: #120700;
+  box-shadow:
+    0 2px 12px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  z-index: 2;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.door-sign.is-open {
+  color: var(--color-open-green);
+  border-color: var(--color-open-green);
+  box-shadow: 0 0 12px rgba(76,175,80,0.3), inset 0 0 12px rgba(76,175,80,0.1);
+  text-shadow: 0 0 8px rgba(76,175,80,0.5);
+}
+
+.door-sign.is-closed {
+  color: var(--color-closed-red);
+  border-color: var(--color-closed-red);
+  box-shadow: 0 0 12px rgba(229,57,53,0.3), inset 0 0 12px rgba(229,57,53,0.1);
+  text-shadow: 0 0 8px rgba(229,57,53,0.5);
+}
+
+.door-sign-hours {
+  display: block;
+  font-size: 0.65em;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   VENTANA / VISOR EN LA PUERTA
+   ========================================== */
+
+.door-window {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 28%;
+  background:
+    radial-gradient(ellipse at 40% 30%, rgba(255,220,150,0.08) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(20,10,3,0.9), rgba(40,20,8,0.95));
+  border: 3px solid rgba(0,0,0,0.4);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.6),
+    2px 2px 8px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+
+/* Reflejo en el cristal */
+.door-window::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 30%;
+  height: 40%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent);
+  border-radius: 1px;
+}
+
+/* Cruz del marco de la ventana */
+.door-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(0,0,0,0.5) 49%, rgba(0,0,0,0.5) 51%, transparent 51%),
+    linear-gradient(0deg,  transparent 49%, rgba(0,0,0,0.5) 49%, rgba(0,0,0,0.5) 51%, transparent 51%);
+}
+
+/* ==========================================
+   MANIJA / POMO DE LA PUERTA
+   ========================================== */
+
+.door-knob {
+  position: absolute;
+  right: 16%;
+  top: 63%;
+  cursor: pointer;
+}
+
+/* Placa de la manija */
+.door-knob::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 46px;
+  top: -10px;
+  left: 9px;
+  background: linear-gradient(90deg, #b8860b, #d4a520, #c9a227, #a07d0a, #b8860b);
+  border-radius: 4px;
+  box-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+  z-index: 0;
+}
+
+/* Pomo redondo */
+.door-knob::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #f0d060 0%,
+    #c9a227 35%,
+    #b8860b 60%,
+    #7a5c00 100%
+  );
+  box-shadow:
+    3px 3px 8px rgba(0,0,0,0.6),
+    inset -2px -2px 4px rgba(0,0,0,0.3),
+    inset 1px 1px 3px rgba(255,255,255,0.15);
+  z-index: 1;
+}
+
+/* ==========================================
+   NOMBRE DE LA CAFETERÍA SOBRE LA PUERTA
+   ========================================== */
+
+.cafe-name-above-door {
+  position: absolute;
+  top: -3.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--color-latte);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  text-shadow: 0 0 20px rgba(196,154,108,0.4);
+}
+
+/* ==========================================
+   BOTÓN "ENTRAR"
+   ========================================== */
+
+.door-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#enter-btn {
+  background: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(245,230,200,0.4);
+  border-radius: 3px;
+  padding: 12px 40px;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+#enter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 20px rgba(212,137,42,0.2);
+  background: rgba(212,137,42,0.05);
+}
+
+#enter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.door-cta-hint {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+/* ==========================================
+   REDUCCIÓN DE MOVIMIENTO (ACCESIBILIDAD)
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .door-panel,
+  #entrance-overlay {
+    transition: none !important;
+  }
+}
